@@ -1,5 +1,7 @@
 # StudyFlow
 
+**Live Demo: https://studyflow.wallyson.cyou**
+
 StudyFlow is an interactive study workspace. A learner sets a topic, level, timeline, and weekly hours — or taps a preset — and gets a screen they can check off, quiz, and reshape. It is built for the [Burn The Chat](https://burnthechat.com) application track with [OpenUI](https://openui.com).
 
 The shell (setup, focus timer, navigation) is a normal React app. Every generated study screen is **OpenUI Lang**, streamed into OpenUI's official React renderer (`@openuidev/react-lang`). The same parser and renderer run in Demo mode and with a live model.
