@@ -1,0 +1,170 @@
+{
+  "root": "ConceptGuide",
+  "components": {
+    "ConceptGuide": {
+      "signature": "ConceptGuide(topic: string, moduleTitle: string, intro: string, concepts: ConceptCard[], exercises: Exercise[], pitfalls: Pitfall[])",
+      "description": "A concept breakdown screen: intro, concept cards, exercises, and pitfalls. Not a transcript."
+    },
+    "ConceptCard": {
+      "signature": "ConceptCard(title: string, body: string, why: string)",
+      "description": "One idea: a title, a short explanation, and why it matters for the work."
+    },
+    "Exercise": {
+      "signature": "Exercise(title: string, brief: string, minutes: number)",
+      "description": "A short practical exercise with a time box in minutes."
+    },
+    "Pitfall": {
+      "signature": "Pitfall(title: string, mistake: string, fix: string)",
+      "description": "A common mistake and the concrete fix."
+    }
+  },
+  "componentGroups": [
+    {
+      "name": "Concepts",
+      "components": [
+        "ConceptGuide",
+        "ConceptCard",
+        "Exercise",
+        "Pitfall"
+      ],
+      "notes": [
+        "- Output only OpenUI Lang. No markdown fences, no prose.",
+        "- The first line is root = ConceptGuide(...).",
+        "- Write 3 concept cards, 2 exercises, and 2 pitfalls.",
+        "- Each card is short enough to use during a study session. Name the mistake and the fix in every pitfall."
+      ]
+    }
+  ],
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "ConceptGuide": {
+        "$ref": "#/$defs/ConceptGuide"
+      },
+      "ConceptCard": {
+        "$ref": "#/$defs/ConceptCard"
+      },
+      "Exercise": {
+        "$ref": "#/$defs/Exercise"
+      },
+      "Pitfall": {
+        "$ref": "#/$defs/Pitfall"
+      }
+    },
+    "required": [
+      "ConceptGuide",
+      "ConceptCard",
+      "Exercise",
+      "Pitfall"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+      "ConceptGuide": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string"
+          },
+          "moduleTitle": {
+            "type": "string"
+          },
+          "intro": {
+            "type": "string"
+          },
+          "concepts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/ConceptCard"
+            }
+          },
+          "exercises": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Exercise"
+            }
+          },
+          "pitfalls": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Pitfall"
+            }
+          }
+        },
+        "required": [
+          "topic",
+          "moduleTitle",
+          "intro",
+          "concepts",
+          "exercises",
+          "pitfalls"
+        ],
+        "additionalProperties": false,
+        "description": "A concept breakdown screen: intro, concept cards, exercises, and pitfalls. Not a transcript."
+      },
+      "ConceptCard": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "body",
+          "why"
+        ],
+        "additionalProperties": false,
+        "description": "One idea: a title, a short explanation, and why it matters for the work."
+      },
+      "Exercise": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "brief": {
+            "type": "string"
+          },
+          "minutes": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "title",
+          "brief",
+          "minutes"
+        ],
+        "additionalProperties": false,
+        "description": "A short practical exercise with a time box in minutes."
+      },
+      "Pitfall": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "mistake": {
+            "type": "string"
+          },
+          "fix": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "mistake",
+          "fix"
+        ],
+        "additionalProperties": false,
+        "description": "A common mistake and the concrete fix."
+      }
+    }
+  }
+}

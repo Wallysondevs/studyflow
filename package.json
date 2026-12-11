@@ -1,0 +1,36 @@
+{
+  "name": "studyflow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive AI study roadmap and learning workspace powered by OpenUI Lang.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "tsx scripts/export-specs.ts && next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "verify:lang": "tsx scripts/verify-lang.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://origin.cursor.com/git/dasaa-das/tmp-14e4e39e2012c683.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@openuidev/lang-core": "^1.3.0",
+    "@openuidev/react-lang": "^1.3.0",
+    "next": "^15.5.29",
+    "openai": "^7.72.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tsx": "^4.20.6",
+    "typescript": "5.9"
+  }
+}

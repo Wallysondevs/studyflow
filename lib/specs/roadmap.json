@@ -1,0 +1,362 @@
+{
+  "root": "Roadmap",
+  "components": {
+    "Roadmap": {
+      "signature": "Roadmap(topic: string, level: string, weeks: number, hoursPerWeek: number, summary: string, skills: SkillBar[], modules: Module[])",
+      "description": "The study workspace. Put the root statement first and reference skill rows and week modules so the screen streams in."
+    },
+    "SkillBar": {
+      "signature": "SkillBar(name: string, share: number, note: string)",
+      "description": "One row in the skill time chart. share is an integer percent of the plan."
+    },
+    "Module": {
+      "signature": "Module(id: string, weekLabel: string, title: string, outcome: string, hours: number, tasks: Task[], lessHours: number, moreHours: number, quizAction: ActionExpression, conceptsAction: ActionExpression, lessAction: ActionExpression, moreAction: ActionExpression)",
+      "description": "One week card. Include every task, then wire quiz, concepts, and both schedule actions. lessHours and moreHours must match the targetHours inside the matching actions."
+    },
+    "Task": {
+      "signature": "Task(id: string, title: string, detail: string, minutes: number, kind: \"read\" | \"practice\" | \"build\" | \"review\")",
+      "description": "A checkable study task. kind is exactly read, practice, build, or review. id is a stable slug."
+    }
+  },
+  "componentGroups": [
+    {
+      "name": "Workspace",
+      "components": [
+        "Roadmap",
+        "SkillBar",
+        "Module",
+        "Task"
+      ],
+      "notes": [
+        "- Output only OpenUI Lang. No markdown fences, no prose before or after.",
+        "- The first line must be root = Roadmap(...). Later lines define the referenced skills, modules, and tasks.",
+        "- One statement per line. Do not wrap a statement across lines.",
+        "- Create exactly one Module per week, labeled Week 1 onward, with 4 Task rows unless the hour budget is very small.",
+        "- Task kind is exactly one of: read, practice, build, review.",
+        "- Task ids are lowercase slugs that stay stable if the plan is regenerated, like py-foundations-setup.",
+        "- SkillBar share values are integers that sum to 100.",
+        "- Every module wires all four actions. lessHours matches the AdaptSchedule target for the shorter plan, and moreHours matches the longer plan.",
+        "- Tasks are concrete study sessions, not slogans. Say what to read, build, or explain."
+      ]
+    }
+  ],
+  "actions": {
+    "TakeQuiz": {
+      "signature": "TakeQuiz(moduleId: string, moduleTitle: string)",
+      "description": "Open a quick quiz for one module."
+    },
+    "OpenConcepts": {
+      "signature": "OpenConcepts(moduleId: string, moduleTitle: string)",
+      "description": "Open the concept breakdown for one module."
+    },
+    "AdaptSchedule": {
+      "signature": "AdaptSchedule(moduleId: string, moduleTitle: string, targetHours: number)",
+      "description": "Open a rebalanced schedule at a new weekly hour budget."
+    }
+  },
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "Roadmap": {
+        "$ref": "#/$defs/Roadmap"
+      },
+      "SkillBar": {
+        "$ref": "#/$defs/SkillBar"
+      },
+      "Module": {
+        "$ref": "#/$defs/Module"
+      },
+      "Task": {
+        "$ref": "#/$defs/Task"
+      }
+    },
+    "required": [
+      "Roadmap",
+      "SkillBar",
+      "Module",
+      "Task"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+      "Roadmap": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "weeks": {
+            "type": "number"
+          },
+          "hoursPerWeek": {
+            "type": "number"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/SkillBar"
+            }
+          },
+          "modules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Module"
+            }
+          }
+        },
+        "required": [
+          "topic",
+          "level",
+          "weeks",
+          "hoursPerWeek",
+          "summary",
+          "skills",
+          "modules"
+        ],
+        "additionalProperties": false,
+        "description": "The study workspace. Put the root statement first and reference skill rows and week modules so the screen streams in."
+      },
+      "SkillBar": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "share": {
+            "type": "number"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "share",
+          "note"
+        ],
+        "additionalProperties": false,
+        "description": "One row in the skill time chart. share is an integer percent of the plan."
+      },
+      "Module": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "weekLabel": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "outcome": {
+            "type": "string"
+          },
+          "hours": {
+            "type": "number"
+          },
+          "tasks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Task"
+            }
+          },
+          "lessHours": {
+            "type": "number"
+          },
+          "moreHours": {
+            "type": "number"
+          },
+          "quizAction": {
+            "$ref": "#/$defs/ActionExpression"
+          },
+          "conceptsAction": {
+            "$ref": "#/$defs/ActionExpression"
+          },
+          "lessAction": {
+            "$ref": "#/$defs/ActionExpression"
+          },
+          "moreAction": {
+            "$ref": "#/$defs/ActionExpression"
+          }
+        },
+        "required": [
+          "id",
+          "weekLabel",
+          "title",
+          "outcome",
+          "hours",
+          "tasks",
+          "lessHours",
+          "moreHours",
+          "quizAction",
+          "conceptsAction",
+          "lessAction",
+          "moreAction"
+        ],
+        "additionalProperties": false,
+        "description": "One week card. Include every task, then wire quiz, concepts, and both schedule actions. lessHours and moreHours must match the targetHours inside the matching actions."
+      },
+      "Task": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "minutes": {
+            "type": "number"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "read",
+              "practice",
+              "build",
+              "review"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "detail",
+          "minutes",
+          "kind"
+        ],
+        "additionalProperties": false,
+        "description": "A checkable study task. kind is exactly read, practice, build, or review. id is a stable slug."
+      },
+      "ActionExpression": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "open_url"
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "url"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "continue_conversation"
+              },
+              "context": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "params": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "actions": {
+      "TakeQuiz": {
+        "description": "Open a quick quiz for one module.",
+        "params": {
+          "type": "object",
+          "properties": {
+            "moduleId": {
+              "type": "string"
+            },
+            "moduleTitle": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "moduleId",
+            "moduleTitle"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "OpenConcepts": {
+        "description": "Open the concept breakdown for one module.",
+        "params": {
+          "type": "object",
+          "properties": {
+            "moduleId": {
+              "type": "string"
+            },
+            "moduleTitle": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "moduleId",
+            "moduleTitle"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "AdaptSchedule": {
+        "description": "Open a rebalanced schedule at a new weekly hour budget.",
+        "params": {
+          "type": "object",
+          "properties": {
+            "moduleId": {
+              "type": "string"
+            },
+            "moduleTitle": {
+              "type": "string"
+            },
+            "targetHours": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "moduleId",
+            "moduleTitle",
+            "targetHours"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "root": "Quiz",
+  "components": {
+    "Quiz": {
+      "signature": "Quiz(topic: string, moduleTitle: string, questions: Question[])",
+      "description": "A short graded quiz for one module. Four questions is the right length."
+    },
+    "Question": {
+      "signature": "Question(index: number, prompt: string, choices: string[], answerIndex: number, explanation: string)",
+      "description": "One multiple-choice question. answerIndex is the 0-based index of the correct choice. Provide exactly 4 choices."
+    }
+  },
+  "componentGroups": [
+    {
+      "name": "Quiz",
+      "components": [
+        "Quiz",
+        "Question"
+      ],
+      "notes": [
+        "- Output only OpenUI Lang. No markdown fences, no prose.",
+        "- The first line is root = Quiz(...).",
+        "- Write 4 questions. Each has exactly 4 choices and one answerIndex.",
+        "- Do not put the correct choice in the same position every time.",
+        "- Explanations say why the right answer is right. Test the idea, not a trivia detail from a title.",
+        "- Question index values are 0, 1, 2, and 3 in order."
+      ]
+    }
+  ],
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "Quiz": {
+        "$ref": "#/$defs/Quiz"
+      },
+      "Question": {
+        "$ref": "#/$defs/Question"
+      }
+    },
+    "required": [
+      "Quiz",
+      "Question"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+      "Quiz": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string"
+          },
+          "moduleTitle": {
+            "type": "string"
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Question"
+            }
+          }
+        },
+        "required": [
+          "topic",
+          "moduleTitle",
+          "questions"
+        ],
+        "additionalProperties": false,
+        "description": "A short graded quiz for one module. Four questions is the right length."
+      },
+      "Question": {
+        "type": "object",
+        "properties": {
+          "index": {
+            "type": "number"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "answerIndex": {
+            "type": "number"
+          },
+          "explanation": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "index",
+          "prompt",
+          "choices",
+          "answerIndex",
+          "explanation"
+        ],
+        "additionalProperties": false,
+        "description": "One multiple-choice question. answerIndex is the 0-based index of the correct choice. Provide exactly 4 choices."
+      }
+    }
+  }
+}
